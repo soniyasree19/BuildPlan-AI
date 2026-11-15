@@ -1,0 +1,38 @@
+/* ===== BuildPlan AI theme: colours and Home page matched to the design mockup ===== */
+:root{--bg:#fbf7f0;--card:#fffdf8;--text:#14214b;--muted:#5b6784;--line:#ece4d6;--blue:#0b57d0;--navy:#0a3d86;--shadow:0 10px 30px rgba(60,45,20,.07)}
+body{background:var(--bg);color:var(--text)}
+.sidebar{background:#f7f3ea;border-right:1px solid var(--line)}
+.brand-mark{background:linear-gradient(135deg,#0a3d86,#1e4fd6)}
+.nav-item{color:#4a5675}
+.nav-item:hover{background:#f0ece3;color:var(--text)}
+.nav-item.active{background:#ecebe8;color:var(--text);box-shadow:inset 3px 0 0 var(--blue)}
+.new-plan-btn{background:#fffdf8;border-color:#d9cfbd;color:var(--navy)}
+.sidebar-footer{border-top-color:var(--line)}
+.page-header h2,.section-title{font-family:Georgia,"Times New Roman",serif;color:var(--text)}
+.primary-btn{background:linear-gradient(180deg,#14459a,#0a3077);box-shadow:0 8px 18px rgba(10,48,119,.22)}
+.panel,.build-card,.side-card,.result-shell,.upload-card,.analysis-card,.project-card,.quick-card,.architecture-card,.editor-shell,.three-side,.feature-strip div{background:var(--card);border-color:var(--line)}
+.pill,.model-badge{background:#e8efff}
+
+/* ---- Home hero (mockup panel 1) ---- */
+.hero-pro{position:relative;display:flex;align-items:center;min-height:540px;padding:60px 56px 130px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(100deg,#faf2e8 0%,#f6e6d6 40%,#e9eef6 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-pro-img{position:absolute;right:44px;top:30px;height:calc(100% - 170px);width:auto;max-width:46%;object-fit:cover;border-radius:18px;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(to bottom,#000 80%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(to bottom,#000 80%,transparent 100%);mask-composite:intersect}
+.hero-pro-copy{position:relative;z-index:2;max-width:54%}
+.hero-kicker{font-size:15px;color:#6b7390;margin-bottom:26px}
+.hero-pro h1{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-.5px;color:#14214b;margin:0 0 22px}
+.hero-pro p{font-size:16px;line-height:1.65;color:#2b3550;margin:0 0 30px;max-width:470px}
+.hero-cta{border:0;border-radius:10px;padding:15px 28px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(180deg,#14459a,#0a3077);box-shadow:0 10px 22px rgba(10,48,119,.28)}
+.hero-cta:hover{transform:translateY(-1px)}
+.feature-strip-pro{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);margin:-92px 28px 30px;padding:20px 8px;
+  background:rgba(255,252,246,.95);border:1px solid #efe7d8;border-radius:20px;box-shadow:0 14px 34px rgba(60,45,20,.12)}
+.feature-strip-pro div{display:grid;justify-items:center;gap:4px;text-align:center;padding:4px 14px;border-left:1px solid #efe7d8}
+.feature-strip-pro div:first-child{border-left:0}
+.feature-strip-pro i{width:46px;height:46px;border-radius:14px;background:#f3eee4;display:grid;place-items:center;margin-bottom:6px}
+.feature-strip-pro svg{width:24px;height:24px;fill:none;stroke:#14214b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feature-strip-pro strong{font-size:14px;color:#14214b}
+.feature-strip-pro span{font-size:12px;color:#6b7390}
+
+@media(max-width:1000px){.hero-pro{padding:36px 28px 130px}.hero-pro-copy{max-width:100%}.hero-pro-img{opacity:.3;width:70%}.hero-pro h1{font-size:38px}
+  .feature-strip-pro{grid-template-columns:1fr 1fr;row-gap:14px;margin:-100px 14px 24px}.feature-strip-pro div:nth-child(3){border-left:0}}

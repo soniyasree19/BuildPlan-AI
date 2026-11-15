@@ -1,0 +1,161 @@
+/* ==========================================================================
+   BuildPlan AI - ui-pro.css  (design-system overlay, load LAST)
+   Colours/typography/states only: no layout or JavaScript is changed, the 2D plan and
+   the 3D viewer are untouched.  To undo: remove the <link> to this file.
+   ========================================================================== */
+:root{
+  --bp-bg:#fbf7f0; --bp-card:#fffdf8; --bp-text:#14214b; --bp-muted:#5b6784; --bp-line:#e6dccb;
+  --bp-navy:#17324d; --bp-navy-deep:#102338; --bp-blue:#3478c8; --bp-blue-soft:#eaf3fc;
+  --bp-ok:#16865c; --bp-ok-soft:#e4f3ec; --bp-warn:#d97706; --bp-warn-soft:#fdf1de; --bp-err:#d64545; --bp-err-soft:#fbe9e9;
+  --bp-radius:12px; --bp-shadow:0 1px 2px rgba(23,50,77,.06),0 8px 24px rgba(23,50,77,.06);
+}
+body{background:var(--bp-bg);color:var(--bp-text);font-family:Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--bp-text)}
+.page-head h2,.result-head h3,.wizard-card h3.block-title{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.2px}
+.page-head p,.muted,.hint,.fine-print{color:var(--bp-muted)}
+
+/* ---- accessible focus + disabled ---- */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid rgba(52,120,200,.45);outline-offset:2px;border-radius:8px}
+:where(button,.btn-primary,.btn-ghost,.btn-tool):disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---- sidebar ---- */
+.sidebar{background:#f7f2e8;border-right:1px solid var(--bp-line)}
+.brand strong{color:var(--bp-navy-deep)} .brand small{color:var(--bp-muted)}
+.brand-mark{background:var(--bp-navy)}
+.nav-item{color:#44506e;border-radius:10px;transition:background .15s,color .15s}
+.nav-item:hover{background:#efe8da;color:var(--bp-text)}
+.nav-item.active{background:#e9e4d8;color:var(--bp-navy-deep);font-weight:600;box-shadow:inset 3px 0 0 var(--bp-blue)}
+.nav-label{color:#8a93a8;letter-spacing:.08em}
+.sidebar-footer{border-top:1px solid var(--bp-line)}
+
+/* ---- buttons ---- */
+.btn-primary{background:var(--bp-navy);color:#fff;border:1px solid var(--bp-navy);border-radius:10px;font-weight:600;
+  box-shadow:0 6px 16px rgba(23,50,77,.22);transition:background .15s,transform .15s,box-shadow .15s}
+.btn-primary:hover:not(:disabled){background:var(--bp-navy-deep);transform:translateY(-1px)}
+.btn-primary:active:not(:disabled){transform:none;box-shadow:0 2px 6px rgba(23,50,77,.25)}
+.btn-ghost,.btn-tool{background:#fff;color:var(--bp-navy);border:1px solid #d5cbb8;border-radius:10px;font-weight:600;transition:background .15s,border-color .15s}
+.btn-ghost:hover:not(:disabled),.btn-tool:hover:not(:disabled){background:var(--bp-blue-soft);border-color:var(--bp-blue)}
+
+/* ---- cards / surfaces ---- */
+.card,.result-card,.wizard-card,.gen-card,.error-card,.project-card,.build-card,.side-panel,.three-side,.canvas-panel,.review-card{
+  background:var(--bp-card);border:1px solid var(--bp-line);border-radius:var(--bp-radius);box-shadow:var(--bp-shadow)}
+.card-title,.block-title{color:var(--bp-text);font-weight:600}
+.error-card{border-color:#efc3c3;background:#fff8f8} .error-card h3{color:var(--bp-err)}
+
+/* ---- form controls ---- */
+.field input,.field select,.field textarea,#requirements,.ix-filters select,.input-unit input{
+  background:#fff;border:1px solid #d5cbb8;border-radius:10px;color:var(--bp-text);transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,#requirements:focus,.input-unit input:focus{border-color:var(--bp-blue);box-shadow:0 0 0 3px rgba(52,120,200,.18);outline:none}
+.input-unit em{color:var(--bp-muted)}
+
+/* ---- wizard ---- */
+.wizard-steps li{color:var(--bp-muted)}
+.wizard-steps li b{background:#ece6d8;color:var(--bp-muted)}
+.wizard-steps li.active{color:var(--bp-navy-deep)} .wizard-steps li.active b{background:var(--bp-navy);color:#fff}
+.wizard-steps li.done b{background:var(--bp-ok);color:#fff}
+.chips button,.stepper button{background:#fff;border:1px solid #d5cbb8;color:var(--bp-navy);border-radius:10px}
+.chips button.active{background:var(--bp-navy);border-color:var(--bp-navy);color:#fff}
+.check-item{border-radius:10px}
+.compass .dir.active{background:var(--bp-navy);color:#fff}
+
+/* ---- result page: tabs, badges, checks ---- */
+.view-tabs{background:#efe8da;border-radius:12px;padding:4px}
+.view-tab{color:#44506e;border-radius:9px;font-weight:600;transition:background .15s,color .15s}
+.view-tab:hover{color:var(--bp-text)}
+.view-tab.active{background:var(--bp-blue);color:#fff;box-shadow:0 2px 8px rgba(52,120,200,.35)}
+.floor-tabs button{border-radius:9px;border:1px solid #d5cbb8;background:#fff;color:var(--bp-navy);font-weight:600}
+.floor-tabs button.active{background:var(--bp-navy);border-color:var(--bp-navy);color:#fff}
+.badge{border-radius:999px;font-weight:600}
+.badge.ok{background:var(--bp-ok-soft);color:var(--bp-ok)} .badge.warn{background:var(--bp-warn-soft);color:#9a5300}
+.check .tag{border-radius:6px;font-weight:700;font-size:11px;letter-spacing:.04em}
+.check.pass .tag{background:var(--bp-ok-soft);color:var(--bp-ok)}
+.check.warn .tag{background:var(--bp-warn-soft);color:#9a5300}
+.check.fail .tag{background:var(--bp-err-soft);color:var(--bp-err)}
+.info-list dt{color:var(--bp-muted)} .info-list dd{color:var(--bp-text);font-weight:600}
+.room-table th{background:var(--bp-blue-soft);color:var(--bp-navy-deep)}
+.room-table tr:hover td{background:#f4f8fd}
+.svg-stage{background:#fff;border-radius:10px}
+
+/* ---- loading / empty / status ---- */
+.bar{background:#ece6d8;border-radius:999px;overflow:hidden} .bar>i{background:var(--bp-blue)}
+.empty-state h3{color:var(--bp-text)} .empty-state p{color:var(--bp-muted)}
+.toast{background:var(--bp-navy-deep);color:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(16,35,56,.35)}
+.upload-area{border:2px dashed #cdbfa6;background:#fff;border-radius:var(--bp-radius);transition:border-color .15s,background .15s}
+.upload-area:hover,.upload-area.drag{border-color:var(--bp-blue);background:var(--bp-blue-soft)}
+.sug-card{background:#fff;border:1px solid var(--bp-line);border-radius:var(--bp-radius)}
+.sug-msg.ok{color:var(--bp-ok)} .sug-msg.warn{color:#9a5300}
+
+/* ---- 3D viewer container (viewer draws its own UI) ---- */
+.mount3d,#bp3dMount,#bp3dResultMount{border-radius:var(--bp-radius);overflow:hidden}
+.bp3d{border:1px solid var(--bp-line);box-shadow:var(--bp-shadow)}
+
+/* ---- AI assistant launcher ---- */
+.bpa-fab{background:var(--bp-navy);box-shadow:0 10px 24px rgba(23,50,77,.35)}
+.bpa-fab:hover{background:var(--bp-navy-deep)}
+
+/* ==========================================================================
+   Fixes found by reading the real CSS/JS files
+   ========================================================================== */
+
+/* ---- home hero: wizard.css still styles .feature-strip / .feature-strip div as separate cards ---- */
+#home .hero-banner .feature-strip{gap:0}
+#home .hero-banner .feature{box-shadow:none;border-radius:0}
+
+/* ---- AI assistant: same navy as the rest of the redesign ---- */
+.bpa-panel,.bpa-fab{--bpa-primary:#17324d;--bpa-accent:#3478c8}
+
+/* ---- Interior Ideas: Interiors.js renders ixp-* markup that had no CSS ---- */
+.ixp-hidden{display:none!important}
+.ixp-status{margin:0 0 14px;font-size:12.5px;color:var(--bp-muted)}
+#interiorModalBody{position:relative}
+
+.ixp-card{display:grid;align-content:start;overflow:hidden;background:#fff;border:1px solid var(--bp-line);border-radius:14px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ixp-card:hover{border-color:var(--bp-blue);box-shadow:var(--bp-shadow);transform:translateY(-2px)}
+.ixp-card.is-selected{border-color:var(--bp-blue);box-shadow:0 0 0 3px rgba(52,120,200,.2)}
+.ixp-thumb{position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:#efeae0;aspect-ratio:300/190;overflow:hidden;cursor:pointer}
+.ixp-thumb svg{display:block;width:100%;height:100%}
+.ixp-badge,.ixp-flag{position:absolute;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5}
+.ixp-badge{left:10px;top:10px;background:rgba(255,255,255,.95);color:var(--bp-blue)}
+.ixp-flag{left:10px;bottom:10px;background:var(--bp-ok-soft);color:var(--bp-ok)}
+.ixp-flag-applied{background:var(--bp-blue-soft);color:var(--bp-blue)}
+.ixp-check{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--bp-blue);color:#fff;font-size:13px;display:none;place-items:center}
+.ixp-card.is-selected .ixp-check{display:grid}
+.ixp-body{display:grid;gap:8px;padding:12px 14px 14px}
+.ixp-title{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:15px;color:var(--bp-text)}
+.ixp-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--bp-muted)}
+.ixp-room{font-weight:600;color:var(--bp-text)}
+.ixp-swatches{display:inline-flex;gap:4px}
+.ixp-swatches i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(20,35,59,.22)}
+.ixp-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ixp-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d5cbb8;border-radius:10px;background:#fff;color:var(--bp-navy);font-weight:600;font-size:13px;padding:9px 16px;transition:background .15s,border-color .15s}
+.ixp-btn:hover:not(:disabled){background:var(--bp-blue-soft);border-color:var(--bp-blue)}
+.ixp-btn-sm{padding:7px 12px;font-size:12px}
+.ixp-btn-primary{background:var(--bp-navy);border-color:var(--bp-navy);color:#fff}
+.ixp-btn-primary:hover:not(:disabled){background:var(--bp-navy-deep);border-color:var(--bp-navy-deep)}
+.ixp-btn:disabled{opacity:.5;cursor:not-allowed}
+.ixp-empty{grid-column:1/-1;display:grid;justify-items:center;gap:8px;padding:48px 20px;text-align:center;background:#fff;border:1px dashed #cdbfa6;border-radius:14px;color:var(--bp-muted)}
+.ixp-empty h3{color:var(--bp-text)}
+
+.ixp-close{position:absolute;top:12px;right:14px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(20,35,59,.2);font-size:22px;line-height:1;color:var(--bp-text)}
+.ixp-close:hover{background:var(--bp-blue-soft)}
+.ixp-modal-art{background:#efeae0;min-height:280px}
+.ixp-modal-art svg{display:block;width:100%;height:100%}
+.ixp-modal-info{display:grid;gap:10px;align-content:start;padding:26px}
+.ixp-modal-info h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.5rem}
+.ixp-modal-info h4{margin-top:6px;font-size:.95rem}
+.ixp-modal-info ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px;color:#3c4b63}
+.ixp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ixp-chips span{padding:3px 10px;border-radius:999px;background:var(--bp-blue-soft);color:var(--bp-blue);font-size:12px;font-weight:600}
+.ixp-note-text,.ixp-hint{margin:0;color:var(--bp-muted)}
+.ixp-palette{display:flex;flex-wrap:wrap;gap:12px}
+.ixp-palette div{display:grid;justify-items:center;gap:2px}
+.ixp-palette i{width:44px;height:44px;border-radius:10px;border:1px solid rgba(20,35,59,.2)}
+.ixp-palette small{color:var(--bp-muted)}
+.ixp-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ixp-rooms{display:flex;flex-wrap:wrap;gap:8px 16px}
+.ixp-rooms label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer}
+.ixp-rooms input{accent-color:var(--bp-blue);width:16px;height:16px;margin:0}
+.ixp-modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ixp-fine{color:#8a93a8}
+@media (max-width:900px){.ixp-cols{grid-template-columns:1fr}}

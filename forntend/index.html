@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildPlan AI — House Planning Studio</title>
+  <meta name="description" content="Design your home before you build it. Describe your plot and rooms and get a checked plan for every floor, in 2D and 3D.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4F8F'/%3E%3Cpath d='M7 25V14l9-7 9 7v11z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 25v-7h6v7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="wizard.css">
+  <link rel="stylesheet" href="photo-cards.css">
+  <link rel="stylesheet" href="interiors.css">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="uipro.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22"><path d="M6 26V14l10-8 10 8v12z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 26v-7h6v7" fill="none" stroke="#fff" stroke-width="2.2"/></svg>
+        </div>
+        <div>
+          <strong>BuildPlan AI</strong>
+          <small>House Planning Studio</small>
+        </div>
+      </div>
+
+      <nav aria-label="Main">
+        <button class="nav-item active" data-page="home"><i aria-hidden="true">⌂</i><span>Home</span></button>
+        <button class="nav-item" data-page="planner"><i aria-hidden="true">✎</i><span>Generate Plan</span></button>
+        <button class="nav-item" data-page="editor"><i aria-hidden="true">▦</i><span>Plan Editor</span></button>
+        <button class="nav-item" data-page="threeD"><i aria-hidden="true">◇</i><span>3D View</span></button>
+        <button class="nav-item" data-page="interiors"><i aria-hidden="true">❖</i><span>Interior Ideas</span></button>
+        <button class="nav-item" data-page="build"><i aria-hidden="true">▤</i><span>Build Insights</span></button>
+        <button class="nav-item" data-page="improve"><i aria-hidden="true">↥</i><span>Improve Existing</span></button>
+
+        <div class="nav-label">Project</div>
+        <button class="nav-item" data-page="projects"><i aria-hidden="true">▢</i><span>Projects</span></button>
+        <button class="nav-item" data-page="about"><i aria-hidden="true">ⓘ</i><span>About</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot" aria-hidden="true"></div>
+        <div>
+          <strong>Local AI</strong>
+          <small>Qwen + RAG + Vision</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+
+      <!-- ===================== HOME ===================== -->
+      <section id="home" class="page active-page">
+
+        <div class="hero-banner">
+
+          <!-- the photo is a background layer; its left edge fades into the cream colour -->
+          <img class="hero-bg" src="assets/buildplan-house.jpg" alt="Modern house concept created with BuildPlan AI">
+
+          <div class="hero-text">
+            <p class="kicker">House Planning Studio</p>
+            <h1>Design your home<br>before you build it.</h1>
+            <p class="hero-sub">Turn your plot dimensions and requirements into an AI-assisted house concept with 2D plans, 3D visualization and build insights.</p>
+            <button class="btn-primary" onclick="showPage('planner')">Create a House Plan <span aria-hidden="true">→</span></button>
+          </div>
+
+          <!-- floats over the bottom of the photo -->
+          <div class="feature-strip">
+            <div class="feature">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+              <strong>AI Planning</strong><span>with construction knowledge</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/></svg></span>
+              <strong>2D &amp; 3D Visualization</strong><span>for every floor</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12.5l3 3 5-6"/></svg></span>
+              <strong>Layout Validation</strong><span>and suggestions</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <strong>Build Insights</strong><span>and recommendations</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="home-cta-row">
+          <div>
+            <h2>How it works</h2>
+            <p>Four short steps. Everything runs on your own machine.</p>
+          </div>
+          <ol class="mini-steps">
+            <li><b>1</b>Describe the plot</li>
+            <li><b>2</b>Choose rooms</li>
+            <li><b>3</b>Pick a style</li>
+            <li><b>4</b>Review the plan</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== PLANNER (wizard) ===================== -->
+      <section id="planner" class="page">
+        <header class="page-head">
+          <h2 id="plannerTitle"><b>Create your house plan</b></h2>
+          <p id="plannerSub">Tell us about your plot and requirements. Our AI will generate a checked concept.</p>
+        </header>
+
+        <ol class="wizard-steps" id="wizardSteps" aria-label="Progress">
+          <li data-step="1" class="active"><b>1</b><span>Plot &amp; Site</span></li>
+          <li data-step="2"><b>2</b><span>Requirements</span></li>
+          <li data-step="3"><b>3</b><span>Style &amp; Preferences</span></li>
+          <li data-step="4"><b>4</b><span>Generate</span></li>
+        </ol>
+
+        <div class="wizard-card" id="wizardCard">
+
+          <!-- STEP 1 -->
+          <div class="wizard-panel active" data-step="1">
+            <div class="two-col">
+              <div>
+                <h3 class="block-title">Plot dimensions</h3>
+                <div class="field-row">
+                  <label class="field">Width
+                    <span class="input-unit"><input id="plotWidth" type="number" min="1" max="1000" value="30" inputmode="decimal" oninput="updatePlotPreview()"><em>ft</em></span>
+                  </label>
+                  <label class="field">Length
+                    <span class="input-unit"><input id="plotLength" type="number" min="1" max="1000" value="40" inputmode="decimal" oninput="updatePlotPreview()"><em>ft</em></span>
+                  </label>
+                </div>
+                <p class="hint" id="plotArea">Plot area: 1,200 sq ft</p>
+
+                <h3 class="block-title">Which way does the front of the plot face?</h3>
+                <div class="compass" role="radiogroup" aria-label="Plot orientation">
+                  <button type="button" class="dir n" data-dir="North" onclick="setFacing('North')" aria-label="North">N</button>
+                  <button type="button" class="dir e" data-dir="East" onclick="setFacing('East')" aria-label="East">E</button>
+                  <button type="button" class="dir s active" data-dir="South" onclick="setFacing('South')" aria-label="South">S</button>
+                  <button type="button" class="dir w" data-dir="West" onclick="setFacing('West')" aria-label="West">W</button>
+                  <svg class="needle" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="1.2"/><polygon points="30,6 35,30 30,26 25,30" fill="#1B4F8F"/><polygon points="30,54 35,30 30,34 25,30" fill="#C9D3E3"/></svg>
+                </div>
+                <p class="hint">Shared with the designer as a note: <strong id="facingText">South</strong>.</p>
+              </div>
+
+              <figure class="plot-figure" aria-label="Plot preview">
+                <svg id="plotPreview" viewBox="0 0 300 380" role="img" aria-label="Plot outline"></svg>
+              </figure>
+            </div>
+            <div class="wizard-actions">
+              <button class="btn-ghost" onclick="showPage('home')">Back</button>
+              <button class="btn-primary" onclick="wizardNext()">Continue <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="wizard-panel" data-step="2">
+            <div class="two-col">
+              <div>
+                <h3 class="block-title">Bedrooms</h3>
+                <div class="stepper-row">
+                  <div class="stepper"><button type="button" onclick="stepValue('bedrooms',-1,1,6)" aria-label="Fewer bedrooms">−</button><output id="bedroomsOut">2</output><button type="button" onclick="stepValue('bedrooms',1,1,6)" aria-label="More bedrooms">+</button></div>
+                  <div class="chips" data-for="bedrooms"><button type="button" data-v="1" onclick="setValue('bedrooms',1)">1</button><button type="button" data-v="2" class="active" onclick="setValue('bedrooms',2)">2</button><button type="button" data-v="3" onclick="setValue('bedrooms',3)">3</button><button type="button" data-v="4" onclick="setValue('bedrooms',4)">4</button></div>
+                </div>
+                <input type="hidden" id="bedrooms" value="2">
+
+                <h3 class="block-title">Bathrooms</h3>
+                <div class="stepper-row">
+                  <div class="stepper"><button type="button" onclick="stepValue('bathrooms',-1,1,4)" aria-label="Fewer bathrooms">−</button><output id="bathroomsOut">2</output><button type="button" onclick="stepValue('bathrooms',1,1,4)" aria-label="More bathrooms">+</button></div>
+                </div>
+                <input type="hidden" id="bathrooms" value="2">
+
+                <h3 class="block-title">Floors</h3>
+                <div class="chips" data-for="floors"><button type="button" data-v="1" class="active" onclick="setValue('floors',1)">1</button><button type="button" data-v="2" onclick="setValue('floors',2)">2</button><button type="button" data-v="3" onclick="setValue('floors',3)">3</button></div>
+                <input type="hidden" id="floors" value="1">
+                <p class="hint">Many rooms on a small plot usually need 2 or 3 floors.</p>
+              </div>
+
+              <div>
+                <h3 class="block-title">Additional requirements</h3>
+                <div class="checks">
+                  <label class="check-item"><input type="checkbox" id="parkingCheck" checked onchange="syncParking()"> Parking</label>
+                  <label class="check-item"><input type="checkbox" name="feature" value="a large living room"> Large living room</label>
+                  <label class="check-item"><input type="checkbox" name="feature" value="a separate dining area" checked> Dining area</label>
+                  <label class="check-item"><input type="checkbox" name="feature" value="good natural ventilation" checked> Natural ventilation</label>
+                  <label class="check-item"><input type="checkbox" name="extraRoom" value="open_kitchen"> Open kitchen</label>
+                  <label class="check-item"><input type="checkbox" name="extraRoom" value="balcony"> Balcony</label>
+                  <label class="check-item"><input type="checkbox" name="feature" value="a small garden"> Garden</label>
+                  <label class="check-item"><input type="checkbox" name="extraRoom" value="study"> Study room</label>
+                  <label class="check-item"><input type="checkbox" name="extraRoom" value="pooja"> Prayer room</label>
+                  <label class="check-item"><input type="checkbox" name="extraRoom" value="play_room"> Play room</label>
+                  <label class="check-item"><input type="checkbox" name="extraRoom" value="home_theater"> Home theater</label>
+                </div>
+                <input type="hidden" id="parking" value="true">
+              </div>
+            </div>
+            <div class="wizard-actions">
+              <button class="btn-ghost" onclick="wizardBack()">Back</button>
+              <button class="btn-primary" onclick="wizardNext()">Continue <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="wizard-panel" data-step="3">
+            <div class="two-col">
+              <div>
+                <h3 class="block-title">Choose a house style</h3>
+                <input type="hidden" id="style" value="Modern">
+                <div class="style-grid" id="styleGrid">
+                  <button type="button" class="style-card active" data-style="Modern" onclick="pickStyle('Modern')">
+                    <img src="assets/Modern.png" alt="" loading="lazy" onerror="this.style.display='none'"><span>Modern</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Minimal" onclick="pickStyle('Minimal')">
+                    <img src="assets/minimalist.png" alt="" loading="lazy" onerror="this.style.display='none'"><span>Minimal</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Traditional" onclick="pickStyle('Traditional')">
+                    <img src="assets/tradition.png" alt="" loading="lazy" onerror="this.style.display='none'"><span>Traditional</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Contemporary" onclick="pickStyle('Contemporary')">
+                    <img src="assets/Contemporary.png" alt="" loading="lazy" onerror="this.style.display='none'"><span>Contemporary</span>
+                  </button>
+                  <button type="button" class="style-card" data-style="Luxury Villa" onclick="pickStyle('Luxury Villa')">
+                    <img src="assets/villa_luxury.png" alt="" loading="lazy" onerror="this.style.display='none'"><span>Luxury Villa</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="block-title">Custom requirements <em>(optional)</em></h3>
+                <textarea id="requirements" rows="5" placeholder="For example: open kitchen, good natural light, modern look, a separate dining space."></textarea>
+
+                <div class="review-card" id="reviewCard" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="wizard-actions">
+              <button class="btn-ghost" onclick="wizardBack()">Back</button>
+              <button id="generateBtn" class="btn-primary" onclick="startGeneration()">Generate house plan <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <!-- STEP 4: progress, then the result -->
+          <div class="wizard-panel" data-step="4">
+            <div id="plannerResult" class="result-area"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== EDITOR ===================== -->
+      <section id="editor" class="page">
+        <header class="page-head with-actions">
+          <div>
+            <h2>Plan Editor</h2>
+            <p>Click a room to see its dimensions, area and neighbours.</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn-tool" onclick="zoomPlan(1.1)" aria-label="Zoom in">＋</button>
+            <button class="btn-tool" onclick="zoomPlan(.9)" aria-label="Zoom out">−</button>
+            <button class="btn-tool" onclick="resetPlanView()">Reset</button>
+          </div>
+        </header>
+        <div class="editor-shell">
+          <div class="canvas-panel">
+            <div id="editorSvg" class="svg-stage empty-stage">
+              <div class="empty-state"><div>▦</div><h3>No plan yet</h3><p>Generate a house plan to inspect it here.</p><button class="btn-primary" onclick="showPage('planner')">Create a plan</button></div>
+            </div>
+          </div>
+          <aside id="roomDetails" class="side-panel">
+            <div class="empty-state small"><div>⌂</div><h3>Room details</h3><p>Click a room in the plan.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== 3D ===================== -->
+      <section id="threeD" class="page">
+        <header class="page-head with-actions">
+          <div>
+            <h2>3D House Model</h2>
+            <p>Interactive 3D visualization of your generated plan.</p>
+          </div>
+          <button class="btn-tool" onclick="reset3DView()">Reset view</button>
+        </header>
+
+        <div class="seg-tabs" id="angleTabs" role="tablist" aria-label="Camera angle">
+          <button type="button" class="active" onclick="setAngle('iso',this)">Perspective</button>
+          <button type="button" onclick="setAngle('top',this)">Top</button>
+          <button type="button" onclick="setAngle('front',this)">Front</button>
+        </div>
+
+        <div class="three-shell">
+          <div class="three-stage" id="threeStage">
+            <div class="three-empty" id="threeEmpty">
+              <div class="cube-icon">◇</div>
+              <h3>3D concept viewer</h3>
+              <p>Generate a plan to build the 3D view.</p>
+              <button class="btn-primary" onclick="showPage('planner')">Create a plan</button>
+            </div>
+            <div id="house3d" class="house-3d hidden"></div>
+            <div id="room3dCard" class="room-card hidden"></div>
+          </div>
+
+          <aside class="three-side">
+            <div class="side-title">Display</div>
+            <label class="switch-row"><span>Walls</span><input type="checkbox" id="tgWalls" checked onchange="applyDisplayState()"><i class="switch"></i></label>
+            <label class="switch-row"><span>Cutaway (see inside)</span><input type="checkbox" id="tgCutaway" checked onchange="applyDisplayState()"><i class="switch"></i></label>
+            <label class="switch-row"><span>Furniture</span><input type="checkbox" id="tgFurn" checked onchange="applyDisplayState()"><i class="switch"></i></label>
+            <label class="switch-row"><span>Room labels</span><input type="checkbox" id="tgLabels" checked onchange="applyDisplayState()"><i class="switch"></i></label>
+
+            <div class="side-title">Visual style</div>
+            <div class="radio-list" id="styleRadios">
+              <label class="radio-row"><input type="radio" name="vstyle" value="materials" checked onchange="applyDisplayState()"><span>Materials</span></label>
+              <label class="radio-row"><input type="radio" name="vstyle" value="clay" onchange="applyDisplayState()"><span>Clay</span></label>
+              <label class="radio-row"><input type="radio" name="vstyle" value="wireframe" onchange="applyDisplayState()"><span>Wireframe</span></label>
+            </div>
+
+            <button class="btn-tool wide-btn" onclick="rebuild3D()">Rebuild model</button>
+            <p class="fine-print">Drag to rotate, scroll to zoom, hold Shift and drag to pan. Click a room for details. This is a concept model, not a structural one.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== INTERIOR IDEAS ===================== -->
+      <section id="interiors" class="page">
+        <div class="ixp-page">
+          <header class="ixp-head">
+            <div>
+              <h2>Interior Ideas</h2>
+              <p>Explore interior styles, color palettes, and furniture ideas for your house plan.</p>
+            </div>
+            <div class="ixp-head-actions">
+              <button type="button" class="ixp-btn ixp-btn-primary" onclick="ixMatchMyPlan()">Match My Plan</button>
+              <button type="button" class="ixp-btn" onclick="clearInteriorThemes()">Reset Colours</button>
+              <button type="button" class="ixp-btn" onclick="ixRefresh()">Shuffle</button>
+              <button type="button" class="ixp-btn" onclick="ixViewAll()">Show All</button>
+            </div>
+          </header>
+
+          <div class="ixp-toolbar" role="group" aria-label="Filter designs">
+            <label class="ixp-field"><span>Room type</span><select id="ixSpace" onchange="ixFilter()"></select></label>
+            <label class="ixp-field"><span>Interior style</span><select id="ixStyle" onchange="ixFilter()"></select></label>
+            <label class="ixp-field"><span>Floor plan</span><select id="ixBhk" onchange="ixFilter()"></select></label>
+            <label class="ixp-field"><span>Colour palette</span><select id="ixColor" onchange="ixFilter()"></select></label>
+            <button type="button" class="ixp-btn ixp-reset" onclick="ixViewAll()">Reset filters</button>
+          </div>
+          <p id="ixStatus" class="ixp-status" role="status" aria-live="polite"></p>
+
+          <div id="interiorGrid" class="ixp-grid" aria-busy="true"></div>
+
+          <div id="interiorModal" class="ixp-modal ixp-hidden" role="dialog" aria-modal="true" aria-labelledby="ixModalTitle" onclick="if(event.target===this)closeInterior()">
+            <div class="ixp-modal-card" id="interiorModalBody"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== BUILD INSIGHTS ===================== -->
+      <section id="build" class="page">
+        <header class="page-head with-actions">
+          <div>
+            <h2>Build Insights</h2>
+            <p>Planning analysis of your generated house.</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn-ghost" onclick="exportReport()">Export report</button>
+            <button class="btn-primary" onclick="presentMode()">Present mode</button>
+          </div>
+        </header>
+        <div id="buildContent" class="insights-grid">
+          <div class="empty-state wide"><div>▤</div><h3>No plan yet</h3><p>Generate a plan to see areas, checks and recommendations here.</p><button class="btn-primary" onclick="showPage('planner')">Create a plan</button></div>
+        </div>
+      </section>
+
+      <!-- ===================== IMPROVE EXISTING ===================== -->
+      <section id="improve" class="page">
+        <header class="page-head">
+          <h2>Improve Existing Plan</h2>
+          <p>Upload a floor plan image. Gemma 3 Vision reads it and suggests improvements.</p>
+        </header>
+
+        <div class="improve-grid">
+          <div class="card">
+            <h3 class="card-title">Your existing plan</h3>
+            <div id="uploadArea" class="upload-area" tabindex="0" role="button" aria-label="Upload a floor plan image">
+              <div class="upload-symbol">↥</div>
+              <h4>Upload a floor plan image</h4>
+              <p>Drag and drop, or click to browse</p>
+              <small>PNG or JPG, up to 10 MB</small>
+              <input id="planUpload" type="file" accept=".png,.jpg,.jpeg" hidden>
+            </div>
+            <div id="uploadPreview"></div>
+            <button id="analyzeBtn" class="btn-primary wide-btn hidden" onclick="analyzeUploadedFloorPlan()">Analyze this plan</button>
+          </div>
+          <div id="analysisResult" class="analysis-wrap">
+            <div class="card empty-card"><div class="empty-state"><div>◫</div><h3>AI analysis</h3><p>Upload a plan to see what the model finds.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PROJECTS ===================== -->
+      <section id="projects" class="page">
+        <header class="page-head with-actions">
+          <div>
+            <h2>Projects</h2>
+            <p>This demo keeps your current session in the browser.</p>
+          </div>
+          <button class="btn-primary" onclick="showPage('planner')">New project</button>
+        </header>
+        <div class="project-grid">
+          <div class="card project-card">
+            <div class="project-thumb">🏠</div>
+            <div><strong>BuildPlan AI demo</strong><p>Generate a plan to fill this workspace.</p></div>
+            <button class="btn-ghost" onclick="showPage('planner')">Open planner</button>
+          </div>
+          <div class="card project-card muted-card">
+            <div class="project-thumb">＋</div>
+            <div><strong>Start another project</strong><p>Begin with a new plot and requirements.</p></div>
+            <button class="btn-ghost" onclick="showPage('planner')">Create</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ABOUT ===================== -->
+      <section id="about" class="page">
+        <header class="page-head">
+          <h2>About BuildPlan AI</h2>
+          <p>A generative AI project for conceptual residential planning and design review.</p>
+        </header>
+        <div class="about-grid">
+          <div class="card"><h3 class="card-title">Core AI stack</h3><ul class="plain-list"><li>Qwen 2.5 3B for structured plan generation</li><li>nomic-embed-text for embeddings</li><li>ChromaDB for vector retrieval</li><li>Gemma 3 4B for floor plan image analysis</li><li>FastAPI as the serving layer</li></ul></div>
+          <div class="card"><h3 class="card-title">Scope</h3><p class="body-text">BuildPlan AI gives conceptual planning help. It does not replace a licensed architect, structural engineer or construction professional, and it does not produce construction-ready drawings.</p></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!--
+    Three.js is loaded from the CDN (r128). To work offline, download that file into
+    libs/three.min.js and change the src below to "libs/three.min.js".
+    Scripts must stay in this order. project.js is no longer loaded: its code lives in script.js.
+  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script src="script.js"></script>
+  <script src="bp3d glue.js"></script>
+  <script src="bp3d-viewer.js"></script>
+  <script src="House3d.js"></script>
+  <script src="Interiors.js"></script>
+  <script src="wizard.js"></script>
+  <script src="assistant.js"></script>
+
+</body>
+</html>

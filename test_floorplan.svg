@@ -1,0 +1,337 @@
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="470"
+    height="590"
+    viewBox="0 0 470 590"
+>
+
+<rect
+    x="0"
+    y="0"
+    width="470"
+    height="590"
+    fill="#ffffff"
+/>
+
+<text
+    x="80"
+    y="25"
+    font-family="Arial, sans-serif"
+    font-size="18"
+    font-weight="bold"
+    fill="#111111"
+>
+    BuildPlan AI - Conceptual Floor Plan
+</text>
+
+<rect
+    x="80"
+    y="50"
+    width="360"
+    height="480"
+    fill="#fafafa"
+    stroke="#111111"
+    stroke-width="3"
+/>
+
+<rect
+    x="80"
+    y="50"
+    width="120"
+    height="192"
+    fill="#e5e7eb"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="140.0"
+    y="140.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Parking
+</text>
+
+<text
+    x="140.0"
+    y="158.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    10.0 × 16.0 ft
+</text>
+
+<rect
+    x="80"
+    y="242"
+    width="180.0"
+    height="120"
+    fill="#dbeafe"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="170.0"
+    y="296.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Living Room
+</text>
+
+<text
+    x="170.0"
+    y="314.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    15.0 × 10.0 ft
+</text>
+
+<rect
+    x="260.0"
+    y="242"
+    width="180.0"
+    height="120"
+    fill="#fef3c7"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="350.0"
+    y="296.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Dining
+</text>
+
+<text
+    x="350.0"
+    y="314.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    15.0 × 10.0 ft
+</text>
+
+<rect
+    x="80.0"
+    y="362"
+    width="180.0"
+    height="120"
+    fill="#dcfce7"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="170.0"
+    y="416.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Bedroom 1
+</text>
+
+<text
+    x="170.0"
+    y="434.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    15.0 × 10.0 ft
+</text>
+
+<rect
+    x="260.0"
+    y="362"
+    width="180.0"
+    height="120"
+    fill="#dcfce7"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="350.0"
+    y="416.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Bedroom 2
+</text>
+
+<text
+    x="350.0"
+    y="434.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    15.0 × 10.0 ft
+</text>
+
+<rect
+    x="80"
+    y="482"
+    width="180.0"
+    height="48"
+    fill="#fee2e2"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="170.0"
+    y="500.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Kitchen
+</text>
+
+<text
+    x="170.0"
+    y="518.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    15.0 × 4.0 ft
+</text>
+
+<rect
+    x="260.0"
+    y="482"
+    width="90.0"
+    height="48"
+    fill="#e0e7ff"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="305.0"
+    y="500.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Bathroom 1
+</text>
+
+<text
+    x="305.0"
+    y="518.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    7.5 × 4.0 ft
+</text>
+
+<rect
+    x="350.0"
+    y="482"
+    width="90.0"
+    height="48"
+    fill="#e0e7ff"
+    stroke="#111111"
+    stroke-width="2"
+/>
+
+<text
+    x="395.0"
+    y="500.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#111111"
+>
+    Bathroom 2
+</text>
+
+<text
+    x="395.0"
+    y="518.0"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#333333"
+>
+    7.5 × 4.0 ft
+</text>
+
+<text
+    x="260.0"
+    y="555"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="13"
+    font-weight="bold"
+    fill="#111111"
+>
+    Plot Length: 40.0 ft
+</text>
+
+<text
+    x="20"
+    y="290.0"
+    text-anchor="middle"
+    transform="rotate(-90 20 290.0)"
+    font-family="Arial, sans-serif"
+    font-size="13"
+    font-weight="bold"
+    fill="#111111"
+>
+    Plot Width: 30.0 ft
+</text>
+
+<text
+    x="80"
+    y="575"
+    font-family="Arial, sans-serif"
+    font-size="10"
+    fill="#555555"
+>
+    Conceptual visualization - Not a construction-ready architectural drawing
+</text>
+
+</svg>

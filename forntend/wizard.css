@@ -1,0 +1,53 @@
+/* ===== BuildPlan AI: professional UI layer (wizard, progress, insights) ===== */
+
+/* ---- wizard ---- */
+.wizard{display:block}
+.wiz-stepper{display:flex;align-items:center;gap:8px;margin-bottom:22px}
+.wiz-stepper i{flex:1;height:2px;background:#e2e8f0}
+.wiz-dot{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:4px;color:#94a3b8;font-weight:700;font-size:12px}
+.wiz-dot b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f1f5f9;border:2px solid #e2e8f0;font-size:12px}
+.wiz-dot.active{color:#15213b}.wiz-dot.active b{background:#2563eb;border-color:#2563eb;color:#fff}
+.wiz-dot.done{color:#2563eb}.wiz-dot.done b{background:#dbeafe;border-color:#93c5fd;color:#2563eb}
+.wiz-step{margin-bottom:6px}
+.wiz-nav{display:flex;justify-content:space-between;margin:18px 0 6px}
+.wiz-error{color:#b91c1c;font-size:12px;font-weight:600;min-height:16px;margin-top:10px}
+.wiz-hint{grid-column:1/-1;background:#fff8e6;border:1px solid #f0d58a;border-radius:10px;padding:9px 12px;font-size:12px;color:#6d5612}
+.wiz-hint:empty{display:none}
+.plot-preview{grid-column:1/-1;display:grid;place-items:center;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;padding:10px}
+.plot-preview svg{width:100%;max-width:330px;height:auto}
+.pp-title{font:800 14px Arial;fill:#15213b}.pp-dim{font:700 12px Arial;fill:#334155}.pp-sub{font:11px Arial;fill:#64748b}
+
+/* ---- home feature strip ---- */
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-8px 0 26px}
+.feature-strip div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:3px;box-shadow:0 5px 18px rgba(15,23,42,.04)}
+.feature-strip b{font-size:20px;color:#2563eb}.feature-strip strong{font-size:13px}.feature-strip span{font-size:11px;color:#778197}
+
+/* ---- AI progress ---- */
+.pp-body{padding:30px 34px}
+.pp-body h3{margin:0 0 4px;font-size:22px}.pp-body p{margin:0 0 18px;color:#68738a;font-size:13px}
+.pp-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px}
+.pp-list li{display:flex;align-items:center;gap:12px;font-size:14px;color:#94a3b8;font-weight:600}
+.pp-ic{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;display:inline-block;position:relative;flex:none}
+.pp-list li.done{color:#15213b}.pp-list li.done .pp-ic{background:#16a34a;border-color:#16a34a}
+.pp-list li.done .pp-ic:after{content:"✓";position:absolute;inset:0;color:#fff;font-size:12px;display:grid;place-items:center}
+.pp-list li.active{color:#2563eb}.pp-list li.active .pp-ic{border-color:#2563eb;border-top-color:transparent;animation:spin 1s linear infinite}
+.pp-bar{height:12px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.pp-fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:99px;transition:width .8s ease}
+.pp-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:700;color:#64748b}
+
+/* ---- build insights ---- */
+.bi-actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+.bi-metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.bi-metrics small{color:#8190a7;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.bi-metrics .metric{margin:6px 0 2px}.bi-metrics p{margin:0;font-size:12px;color:#778197}
+.bi-wide{grid-column:1/-1}
+.bi-row{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:10px;margin:10px 0;font-size:13px}
+.bi-row.big{grid-template-columns:1fr 50px;margin:12px 0}
+.bi-track{height:12px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.bi-track i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:99px}
+.bi-row b{text-align:right}
+.bi-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:12px}
+.bi-list.scroll{max-height:260px;overflow:auto}
+.bi-list li{display:flex;gap:8px;line-height:1.45}.bi-list li.ok b{color:#16a34a}.bi-list li.warn b{color:#d97706}.bi-list li.bad b{color:#dc2626}
+
+@media(max-width:1100px){.bi-metrics{grid-template-columns:repeat(2,1fr)}.feature-strip{grid-template-columns:1fr 1fr}}

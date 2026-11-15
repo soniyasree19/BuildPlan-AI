@@ -1,0 +1,8 @@
+/* BuildPlan AI - style cards with photos (this file loads last) */
+#planner #styleGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+#planner #styleGrid .style-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:6px 6px 12px;background:#fff;border:2px solid #e3e8f0;border-radius:14px;cursor:pointer;text-align:center;font-weight:600;color:#14233b;box-shadow:none;transition:border-color .15s,box-shadow .15s}
+#planner #styleGrid .style-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;margin:0;background:#e8eef6}
+#planner #styleGrid .style-card:hover{border-color:#9db8dc}
+#planner #styleGrid .style-card.active{border-color:#1b4f8f;background:#fff;box-shadow:0 0 0 3px rgba(27,79,143,.15);color:#1b4f8f}
+#planner #styleGrid .style-card.active::after{content:"\2713";position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:#1b4f8f;color:#fff;font-size:14px;display:grid;place-items:center}
+@media(max-width:560px){#planner #styleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

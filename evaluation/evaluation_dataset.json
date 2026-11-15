@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "question": "How should a kitchen be planned?",
+        "relevant_sections": ["Kitchen", "Room Planning"]
+    },
+    {
+        "id": 2,
+        "question": "Why is natural light important in house planning?",
+        "relevant_sections": ["Natural Light"]
+    },
+    {
+        "id": 3,
+        "question": "How can ventilation be improved in a house?",
+        "relevant_sections": ["Ventilation"]
+    },
+    {
+        "id": 4,
+        "question": "How should bedrooms be planned?",
+        "relevant_sections": ["Bedrooms", "Room Planning"]
+    },
+    {
+        "id": 5,
+        "question": "What should be considered when planning parking?",
+        "relevant_sections": ["Parking", "Plot Planning"]
+    },
+    {
+        "id": 6,
+        "question": "What is space optimization?",
+        "relevant_sections": ["Space Optimization"]
+    },
+    {
+        "id": 7,
+        "question": "How should bathrooms be positioned?",
+        "relevant_sections": ["Bathrooms"]
+    },
+    {
+        "id": 8,
+        "question": "What factors affect room arrangement?",
+        "relevant_sections": ["Plot Planning", "Room Planning"]
+    }
+]

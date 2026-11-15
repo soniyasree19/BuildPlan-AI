@@ -1,0 +1,19 @@
+BuildPlan AI — 3D Viewer FIXED
+
+Files:
+- index.html
+- style.css
+- script.js
+
+How to use:
+1. Keep FastAPI running with: uvicorn backend:app
+2. Open frontend/index.html with VS Code Live Server.
+3. Generate a house plan.
+4. Open the 3D View tab.
+
+3D controls:
+- Drag = rotate
+- Mouse wheel = zoom
+- Top / Isometric / Front / Reset buttons use the generated room geometry.
+
+The 3D model is conceptual and is generated from the validated room geometry. It is not a construction-ready architectural model.

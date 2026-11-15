@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+ollama
+chromadb
+httpx
+streamlit
+python-dotenv

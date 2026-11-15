@@ -1,0 +1,45 @@
+BUILDPLAN AI - CONSTRUCTION KNOWLEDGE
+
+Plot Planning
+--------------
+Plot dimensions should be considered before planning the internal arrangement of a house. The relationship between plot width and plot length affects room arrangement, circulation, parking, and open spaces.
+
+Room Planning
+-------------
+A residential floor plan should consider the relationship between living spaces, bedrooms, bathrooms, kitchen, and dining areas. Frequently used spaces can be arranged to reduce unnecessary circulation.
+
+Living Room
+-----------
+The living room is generally a primary shared space in a house. Its position should consider access, circulation, natural light, ventilation, and connection with other common areas.
+
+Kitchen
+-------
+The kitchen should be planned with convenient access to dining and other commonly used areas. Adequate ventilation and natural light should be considered during conceptual planning.
+
+Bedrooms
+--------
+Bedrooms should provide adequate privacy and convenient access to bathrooms and circulation areas. Natural light and ventilation should be considered.
+
+Bathrooms
+---------
+Bathrooms should be positioned with practical access from bedrooms or common areas while maintaining privacy.
+
+Natural Light
+-------------
+Natural lighting can improve indoor comfort. Window placement and the relationship between rooms and external open spaces should be considered during conceptual planning.
+
+Ventilation
+-----------
+Cross ventilation can improve indoor air movement. Openings should be considered in relation to room arrangement and external spaces.
+
+Parking
+-------
+Parking requirements should be considered early because parking occupies part of the available site area and can affect the arrangement of the house entrance and ground-floor spaces.
+
+Space Optimization
+-------------------
+Space optimization involves reducing unnecessary circulation, arranging related rooms logically, and making effective use of the available plot area.
+
+Important Note
+--------------
+The information in this document is intended for conceptual planning assistance. It does not replace architectural drawings, structural engineering, local building regulations, approval requirements, or professional site evaluation.
