@@ -2,8 +2,8 @@ fastapi
 uvicorn[standard]
 python-multipart
 pydantic
-ollama
 chromadb
 httpx
 streamlit
 python-dotenv
+google-genai>=2.34,<3.0.0

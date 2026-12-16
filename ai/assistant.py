@@ -1,14 +1,14 @@
 """
 BuildPlan AI - AI Assistant router  (save as ai/assistant.py)
 
-GET  /assistant/health  -> Ollama + model status
+GET  /assistant/health  -> Gemini model configuration status
 POST /assistant/chat    -> reply, optional change proposal (NEVER modifies a plan)
 POST /assistant/apply   -> applies a confirmed proposal to the layout, validates, re-renders SVGs
 
 Works on the layout your backend already produces:
     layout = {"plot": {"width", "length"},
               "floor_plans": [{"name", "floor", "rooms": [{"name","type","x","y","width","length",...}]}]}
-Dimensions are feet. No new pip packages (uses the same `ollama` package as backend.py).
+Dimensions are feet. Uses Google Gemini configured through GEMINI_API_KEY.
 """
 import copy
 import json
@@ -18,8 +18,10 @@ import re
 from types import SimpleNamespace
 from typing import Any, Literal
 
-import httpx
-import ollama
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from google.genai import errors as genai_errors
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
@@ -30,9 +32,12 @@ from ai.validator_floors import validate_multifloor_layout
 log = logging.getLogger("buildplan.assistant")
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 
-ASSISTANT_MODEL = os.getenv("ASSISTANT_MODEL", "qwen2.5:3b")      # change via env var
+load_dotenv()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+ASSISTANT_MODEL = os.getenv("ASSISTANT_MODEL", os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
 TIMEOUT = float(os.getenv("ASSISTANT_TIMEOUT", "120"))
 USE_RAG = os.getenv("ASSISTANT_USE_RAG", "1") == "1"
+client = genai.Client(api_key=GEMINI_API_KEY, http_options={"timeout": int(TIMEOUT * 1000)}) if GEMINI_API_KEY else None
 MAX_HISTORY = 10
 MIN_SIDE = 4.0
 EPS = 1e-6
@@ -1091,19 +1096,54 @@ def knowledge(query: str) -> list[str]:
 
 # ------------------------------------------------------------ LLM
 def llm_chat(messages, json_mode=False) -> str:
+    """Send assistant messages to Gemini; preserve system instructions and chat history."""
+    if client is None:
+        raise HTTPException(503, "Gemini is not configured. Set GEMINI_API_KEY in the environment.")
+
+    system_parts = []
+    contents = []
+    for message in messages:
+        role = message.get("role", "user")
+        content = str(message.get("content", ""))
+        if role == "system":
+            system_parts.append(content)
+        else:
+            contents.append({
+                "role": "model" if role == "assistant" else "user",
+                "parts": [{"text": content}],
+            })
+
+    if not contents:
+        contents = [{"role": "user", "parts": [{"text": "Please respond to the instructions."}]}]
+
+    config = {
+        "system_instruction": "\n\n".join(system_parts) if system_parts else None,
+        "temperature": 0.1 if json_mode else 0.4,
+    }
+    if json_mode:
+        config["response_mime_type"] = "application/json"
+
     try:
-        res = ollama.Client(timeout=TIMEOUT).chat(
-            model=ASSISTANT_MODEL, messages=messages, format="json" if json_mode else None,
-            options={"temperature": 0.1 if json_mode else 0.4})
-        return res["message"]["content"] or ""
-    except ollama.ResponseError as e:
-        if getattr(e, "status_code", None) == 404:
-            raise HTTPException(503, f"Model '{ASSISTANT_MODEL}' is not installed. Run: ollama pull {ASSISTANT_MODEL}")
-        raise HTTPException(502, f"Ollama error: {e}")
-    except (httpx.TimeoutException, TimeoutError):
-        raise HTTPException(504, "The AI model took too long to respond. Try a shorter question.")
-    except ConnectionError:
-        raise HTTPException(503, "Cannot connect to Ollama. Make sure Ollama is running.")
+        response = client.models.generate_content(
+            model=ASSISTANT_MODEL,
+            contents=contents,
+            config=types.GenerateContentConfig(**config),
+        )
+        return response.text or ""
+    except genai_errors.APIError as e:
+        code = getattr(e, "code", None)
+        log.exception("Gemini assistant request failed")
+        if code in (429, 503):
+            raise HTTPException(503, "Gemini is temporarily busy or rate-limited. Please try again shortly.") from None
+        if code in (401, 403):
+            raise HTTPException(503, "Gemini authentication failed. Check the server API key configuration.") from None
+        raise HTTPException(502, f"Gemini request failed (HTTP {code or 'unknown'}).") from None
+    except TimeoutError:
+        log.exception("Gemini assistant request timed out")
+        raise HTTPException(504, "The AI assistant took too long to respond. Try a shorter question.") from None
+    except Exception:
+        log.exception("Unexpected Gemini assistant error")
+        raise HTTPException(502, "The AI assistant could not complete the request. Please try again.") from None
 
 
 def parse_proposal(raw: str) -> Proposal | None:
@@ -1119,16 +1159,11 @@ def parse_proposal(raw: str) -> Proposal | None:
 # ------------------------------------------------------------ routes
 @router.get("/health")
 def health():
-    try:
-        res = ollama.list()
-        names = []
-        for m in res["models"]:
-            names.append(getattr(m, "model", None) or (m.get("name") if isinstance(m, dict) else "") or "")
-    except Exception:                                            # noqa
-        return {"status": "offline", "model": ASSISTANT_MODEL, "detail": "Ollama is not reachable."}
-    ok = any(n == ASSISTANT_MODEL or n == f"{ASSISTANT_MODEL}:latest" for n in names)
-    return {"status": "online" if ok else "model_missing", "model": ASSISTANT_MODEL,
-            "detail": "Ready" if ok else f"Run: ollama pull {ASSISTANT_MODEL}"}
+    if client is None:
+        return {"status": "not_configured", "model": ASSISTANT_MODEL,
+                "detail": "Set GEMINI_API_KEY in the backend environment."}
+    return {"status": "configured", "model": ASSISTANT_MODEL,
+            "detail": "Gemini client is configured. A live request verifies model availability."}
 
 
 HELP_EDITS = ("I can change your plan when you tell me what you want, for example: 'add a pooja room', 'add a store room "

@@ -1,23 +1,37 @@
+
 """
 ai/floorplan_analyzer.py
 
-Gemma 3 Vision analysis of an uploaded floor plan image.
+Gemini Vision analysis of an uploaded floor plan image.
 
-analyze_floor_plan(image_path) -> dict with the fields the frontend's
-renderAnalysis() reads:
-    plot {width, length, unit}, rooms [{name, width, length}],
-    bedrooms, bathrooms, parking, observations [], limitations []
+analyze_floor_plan(image_path) -> dict with fields used by frontend:
+    plot {width, length, unit}
+    rooms [{name, width, length}]
+    bedrooms, bathrooms, parking, observations, limitations
 """
 
 import os
+import mimetypes
 from pathlib import Path
 from typing import Optional
 
-import ollama
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
 from pydantic import BaseModel, ValidationError
 
-MODEL = os.getenv("OLLAMA_VISION_MODEL", "gemma3:4b")
-MAX_ATTEMPTS = 2  # one retry if the model returns malformed output
+load_dotenv()
+
+MODEL = os.getenv(
+    "GEMINI_VISION_MODEL",
+    os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+)
+
+MAX_ATTEMPTS = 2
+
+API_KEY = os.getenv("GEMINI_API_KEY")
+
+client = genai.Client(api_key=API_KEY) if API_KEY else None
 
 
 class Plot(BaseModel):
@@ -28,18 +42,18 @@ class Plot(BaseModel):
 
 class Room(BaseModel):
     name: str
-    width: Optional[float] = None        # null if no dimension is printed
+    width: Optional[float] = None
     length: Optional[float] = None
 
 
 class FloorPlanAnalysis(BaseModel):
-    plot: Optional[Plot] = None          # null if plot size is not shown
+    plot: Optional[Plot] = None
     rooms: list[Room]
-    bedrooms: Optional[int] = None       # null if it cannot be determined
+    bedrooms: Optional[int] = None
     bathrooms: Optional[int] = None
     parking: bool = False
-    observations: list[str]              # short notes on the layout
-    limitations: list[str]               # what could not be read
+    observations: list[str]
+    limitations: list[str]
 
 
 PROMPT = """
@@ -56,34 +70,58 @@ Rules:
 
 
 def analyze_floor_plan(image_path: str) -> dict:
-    """Analyze a floor plan image and return a dict matching FloorPlanAnalysis.
+    """Analyze a floor plan image using Gemini Vision."""
 
-    Raises on failure (missing file, Ollama unreachable, unusable output);
-    the FastAPI endpoint catches this and returns a generic 500.
-    """
     path = Path(image_path)
+
     if not path.is_file():
         raise FileNotFoundError(f"Image not found: {image_path}")
 
-    last_error: Exception | None = None
-
-    for _ in range(MAX_ATTEMPTS):
-        response = ollama.chat(
-            model=MODEL,
-            messages=[
-                {
-                    "role": "user",
-                    "content": PROMPT,
-                    "images": [str(path)],
-                }
-            ],
-            format=FloorPlanAnalysis.model_json_schema(),  # structured output
-            options={"temperature": 0},
+    if client is None:
+        raise RuntimeError(
+            "GEMINI_API_KEY is missing. Check your .env file."
         )
-        raw = response["message"]["content"]
+
+    mime_type, _ = mimetypes.guess_type(str(path))
+
+    if not mime_type or not mime_type.startswith("image/"):
+        raise ValueError("Unsupported or unknown image format.")
+
+    image_bytes = path.read_bytes()
+
+    image_part = types.Part.from_bytes(
+        data=image_bytes,
+        mime_type=mime_type
+    )
+
+    last_error = None
+
+    for attempt in range(MAX_ATTEMPTS):
+        response = client.models.generate_content(
+            model=MODEL,
+            contents=[
+                PROMPT,
+                image_part
+            ],
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=FloorPlanAnalysis
+            )
+        )
+
+        raw = response.text
+
         try:
-            return FloorPlanAnalysis.model_validate_json(raw).model_dump()
+            if not raw:
+                raise ValueError("Gemini returned an empty response.")
+
+            return FloorPlanAnalysis.model_validate_json(
+                raw
+            ).model_dump()
+
         except ValidationError as error:
             last_error = error
 
-    raise ValueError(f"Vision model returned invalid output: {last_error}")
+    raise ValueError(
+        f"Vision model returned invalid output: {last_error}"
+    )
