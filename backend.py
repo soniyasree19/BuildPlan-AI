@@ -74,7 +74,10 @@ app = FastAPI(title="BuildPlan AI API", version="3.1")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["null"] if ALLOW_FILE_ORIGIN else [],
+    allow_origins=[
+        "null",
+        "https://buildplan-ai-frontend.onrender.com"
+    ],
     allow_origin_regex=r"http://(127\.0\.0\.1|localhost):\d+",
     allow_methods=["*"],
     allow_headers=["*"],
