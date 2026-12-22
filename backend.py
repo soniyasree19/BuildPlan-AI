@@ -27,7 +27,6 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from typing import Any
 
-import ollama
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -313,31 +312,28 @@ def build_plan_payload(req: PlanRequest):
 def root():
     return {"message": "BuildPlan AI backend is running", "status": "online"}
 
-
 @app.get("/health")
 def health():
-    try:
-        ollama.list()
-        ollama_ok = True
-    except Exception:
-        ollama_ok = False
-    return {"status": "ok", "ollama": ollama_ok}
+    return {
+        "status": "ok",
+        "provider": "Gemini"
+    }
 
 
 @app.post("/generate-plan")
 def generate_plan_endpoint(req: PlanRequest):
     try:
         return build_plan_payload(req)
+
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
-    except ConnectionError:
-        raise HTTPException(status_code=503, detail="Cannot connect to Ollama. Make sure Ollama is running.")
-    except ollama.ResponseError as exc:
-        logger.exception("Ollama error")
-        raise HTTPException(status_code=502, detail=str(exc))
+
     except Exception:
         logger.exception("Plan generation failed")
-        raise HTTPException(status_code=500, detail="Plan generation failed. Check the server terminal.")
+        raise HTTPException(
+            status_code=500,
+            detail="Plan generation failed. Check the server terminal."
+        )
 
 
 # ============================================================
@@ -729,6 +725,10 @@ def apply_improvement(request: ImprovementRequest):
     except ValueError as exc:
         logger.warning("Improvement validation error: %s", exc)
         raise HTTPException(status_code=422, detail=str(exc))
+
     except Exception:
         logger.exception("Apply improvement failed")
-        raise HTTPException(status_code=500, detail="Could not apply the improvement. Check the backend terminal.")
+        raise HTTPException(
+            status_code=500,
+            detail="Could not apply the improvement. Check the backend terminal."
+        )
